@@ -209,7 +209,6 @@ function AdminProducts() {
           onClose={closeForm}
         />
       )}
-
     </div>
   );
 }

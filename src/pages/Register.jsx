@@ -3,6 +3,8 @@ import { useAuthStore } from "../store/authStore";
 import toast from "react-hot-toast";
 import Button from "../components/common/Button";
 import { useForm } from "react-hook-form";
+import { useState } from "react";
+import { registerUser, loginUser } from "../services/authService";
 
 const inputStyle = "w-full border border-gray-300 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary";
 
@@ -10,24 +12,57 @@ const inputStyle = "w-full border border-gray-300 rounded-xl px-4 py-2 focus:out
 function Register() {
     const login = useAuthStore((state) => state.login);
     const navigate = useNavigate();
+    const [serverError, setServerError] = useState("");
 
     const {
         register,
         handleSubmit,
         getValues,
-        formState: { errors },
+        setError,
+        formState: { errors, isSubmitting },
     } = useForm();
 
-    const onSubmit = (data) => {
-        login({ name: data.fullName, email: data.email });
-        toast.success("Registered successfully");
-        navigate("/");
+    const onSubmit = async (data) => {
+        setServerError("");
+
+        try {
+            await registerUser({
+                name: data.fullName,
+                email: data.email,
+                password: data.password,
+            });
+
+            // Register ke baad seedha login, taaki token mil jaye
+            const result = await loginUser({ email: data.email, password: data.password });
+            login(result.user, result.token);
+
+            toast.success("Registered successfully");
+            navigate("/");
+        } catch (err) {
+            const status = err.response ? err.response.status : null;
+            const body = err.response ? err.response.data : {};
+
+            if (status === 409) {
+                setError("email", { type: "server", message: body.email });
+            } else if (status === 400) {
+                if (body.name) setError("fullName", { type: "server", message: body.name });
+                if (body.email) setError("email", { type: "server", message: body.email });
+                if (body.password) setError("password", { type: "server", message: body.password });
+            } else {
+                setServerError("Something went wrong. Please try again.");
+            }
+        }
     };
     return (
         <div className="max-w-md mx-auto px-4 py-16">
             <div className="border border-gray-200 rounded-2xl p-8">
                 <h1 className="text-2xl font-bold text-dark text-center mb-6">Create Account</h1>
 
+                {serverError && (
+                    <p className="bg-red-50 text-danger text-sm rounded-lg px-3 py-2 mb-4">
+                        {serverError}
+                    </p>
+                )}
                 <form onSubmit={handleSubmit(onSubmit)}>
                     <div className="mb-4">
                         <label className="block text-sm font-medium mb-1">
@@ -99,7 +134,7 @@ function Register() {
                             type="password"
                             placeholder="Confirm your password"
                             className={inputStyle}
-                           
+
                             {...register("confirmedPassword", {
                                 required: "Please confirm your password",
                                 validate: (value) => value === getValues("password") || "Passwords do not match",
@@ -110,8 +145,9 @@ function Register() {
                         )}
                     </div>
 
-                    <Button type="submit" size="lg" className="w-full">Register</Button>
-
+                    <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+                        {isSubmitting ? "Creating account..." : "Register"}
+                    </Button>
                 </form>
 
                 <p className="text-sm text-gray-500 text-center mt-5">

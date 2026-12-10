@@ -15,33 +15,36 @@ import AdminLayout from "./components/layout/AdminLayout"
 import Dashboard from "./pages/admin/Dashboard"
 import AdminPlaceholder from "./pages/admin/AdminPlaceholder"
 import AdminProducts from "./pages/admin/AdminProducts"
+import AdminRoute from "./components/common/AdminRoute";
 
 function App() {
   return (
     <>
-     <Toaster position="top-right"/>
-     <Routes>
+      <Toaster position="top-right" />
+      <Routes>
         {/* Storefront : Navbar + footer */}
-        <Route element = {<StoreLayout/>}>
-          <Route path="/" element= {<Home/>} />
-          <Route path="/shop" element= {<Shop/>} />
-          <Route path="/product/:id" element= {<ProductDetails/>} />
-          <Route path="/cart" element= {<Cart/>} />
-          <Route path="/checkout" element= {<Checkout/>} />
-          <Route path="/login" element= {<Login/>} />
-          <Route path="/register" element= {<Register/>} />
-          <Route path="/wishlist" element= {<Wishlist/>} />
-          <Route path="*" element= {<NotFound/>} />
+        <Route element={<StoreLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/shop" element={<Shop />} />
+          <Route path="/product/:id" element={<ProductDetails />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/wishlist" element={<Wishlist />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
 
-        {/* Admin: Sidebar + Topbar */}
-        <Route path="/admin" element={<AdminLayout/>}>
-           <Route index element={<Dashboard/>} />
-           <Route path="products" element={<AdminProducts/>}/>
-           <Route path="orders" element={<AdminPlaceholder title="Orders"/>}/>
-           <Route path="customers" element={<AdminPlaceholder title="Customers"/>}/>
+        {/* Admin: sirf ADMIN role ke liye */}
+        <Route element={<AdminRoute />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="products" element={<AdminProducts />} />
+            <Route path="orders" element={<AdminPlaceholder title="Orders" />} />
+            <Route path="customers" element={<AdminPlaceholder title="Customers" />} />
+          </Route>
         </Route>
-     </Routes>
+      </Routes>
     </>
   )
 }

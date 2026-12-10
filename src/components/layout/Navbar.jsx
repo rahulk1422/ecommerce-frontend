@@ -14,7 +14,7 @@ function Navbar() {
 
   const wishlistCount = useWishlistStore((state) => state.ids.length);
 
-  for(const item of items){
+  for (const item of items) {
     cartCount = cartCount + item.quantity;
   }
 
@@ -24,7 +24,7 @@ function Navbar() {
   return (
     <nav className="bg-white border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-        
+
         {/* Logo */}
         <Link to="/" className="text-2xl font-bold text-primary">
           ShopEasy
@@ -42,9 +42,9 @@ function Navbar() {
         {/* Search bar - mobile pe hide hoga */}
         <div className="hidden md:flex items-center border border-gray-300 rounded-xl px-3 py-2 w-64">
           <Search size={18} className="text-gray-400" />
-          <input 
-            type="text" 
-            placeholder="Search products..." 
+          <input
+            type="text"
+            placeholder="Search products..."
             className="ml-2 outline-none w-full text-sm"
           />
         </div>
@@ -52,26 +52,35 @@ function Navbar() {
         {/* Right icons */}
         <div className="flex items-center gap-4">
           {user ? (
-                   <div className="flex items-center gap-2">
-                    <span className="hidden md:block text-sm font-medium">Hi, {user.name}</span>
-                    <button onClick={logout} className="text-sm text-primary font-medium">Logout</button>
-                   </div>
-                   )
-                : (
-                    <Link to="/login"> <User/> </Link>
-                )  
-          }
+            <div className="flex items-center gap-3">
+              <span className="hidden md:block text-sm font-medium">Hi, {user.name}</span>
+
+              {user.role === "ADMIN" && (
+                <Link to="/admin" className="text-sm text-primary font-medium">
+                  Admin
+                </Link>
+              )}
+
+              <button onClick={logout} className="text-sm text-primary font-medium">
+                Logout
+              </button>
+            </div>
+          ) : (
+            <Link to="/login">
+              <User />
+            </Link>
+          )}
           <Link to="/wishlist" className="relative">
-              <Heart/>
-              {
-                wishlistCount > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-danger text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                     {wishlistCount}
-                  </span>
-                )
-              }
+            <Heart />
+            {
+              wishlistCount > 0 && (
+                <span className="absolute -top-2 -right-2 bg-danger text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                  {wishlistCount}
+                </span>
+              )
+            }
           </Link>
-          
+
           <Link to="/cart" className="relative cursor-pointer">
             <ShoppingCart />
             {cartCount > 0 && (
@@ -82,7 +91,7 @@ function Navbar() {
           </Link>
 
           {/* Hamburger - sirf mobile pe dikhega */}
-          <button 
+          <button
             className="md:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
