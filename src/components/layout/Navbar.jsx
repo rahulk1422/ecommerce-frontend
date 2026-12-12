@@ -54,6 +54,9 @@ function Navbar() {
           {user ? (
             <div className="flex items-center gap-3">
               <span className="hidden md:block text-sm font-medium">Hi, {user.name}</span>
+              <Link to="/orders" className="hidden md:block text-sm font-medium">
+                My Orders
+              </Link>
 
               {user.role === "ADMIN" && (
                 <Link to="/admin" className="text-sm text-primary font-medium">

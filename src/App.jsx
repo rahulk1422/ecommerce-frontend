@@ -16,6 +16,8 @@ import Dashboard from "./pages/admin/Dashboard"
 import AdminPlaceholder from "./pages/admin/AdminPlaceholder"
 import AdminProducts from "./pages/admin/AdminProducts"
 import AdminRoute from "./components/common/AdminRoute";
+import ProtectedRoute from "./components/common/ProtectedRoute";
+import MyOrders from "./pages/MyOrders";
 
 function App() {
   return (
@@ -28,7 +30,10 @@ function App() {
           <Route path="/shop" element={<Shop />} />
           <Route path="/product/:id" element={<ProductDetails />} />
           <Route path="/cart" element={<Cart />} />
-          <Route path="/checkout" element={<Checkout />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/orders" element={<MyOrders />} />
+          </Route>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/wishlist" element={<Wishlist />} />

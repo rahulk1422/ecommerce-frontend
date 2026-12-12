@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import toast from "react-hot-toast";
 import { useAuthStore } from "../store/authStore";
 import { loginUser } from "../services/authService";
@@ -12,6 +12,8 @@ const inputStyle =
 function Login() {
   const login = useAuthStore((state) => state.login);
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = Location.state?.from || "/";
   const [serverError, setServerError] = useState("");
 
   const {
@@ -31,7 +33,7 @@ function Login() {
       if (result.user.role === "ADMIN") {
         navigate("/admin");
       } else {
-        navigate("/");
+        navigate(from);
       }
     } catch (err) {
       if (err.response && err.response.status === 401) {
