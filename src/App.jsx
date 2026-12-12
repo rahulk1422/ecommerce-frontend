@@ -18,6 +18,7 @@ import AdminProducts from "./pages/admin/AdminProducts"
 import AdminRoute from "./components/common/AdminRoute";
 import ProtectedRoute from "./components/common/ProtectedRoute";
 import MyOrders from "./pages/MyOrders";
+import AdminOrders from "./pages/admin/AdminOrders";
 
 function App() {
   return (
@@ -45,7 +46,7 @@ function App() {
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Dashboard />} />
             <Route path="products" element={<AdminProducts />} />
-            <Route path="orders" element={<AdminPlaceholder title="Orders" />} />
+            <Route path="orders" element={<AdminOrders />} />
             <Route path="customers" element={<AdminPlaceholder title="Customers" />} />
           </Route>
         </Route>
